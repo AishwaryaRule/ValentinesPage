@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine 💖</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="hearts"></div>
+
+  <section class="hero">
+    <h1>Will You Be My Valentine? 💕</h1>
+    <p>I promise love, laughs & unlimited chocolates 🍫</p>
+
+    <div class="buttons">
+      <button class="yes" id="yesBtn">Yes 💘</button>
+      <button class="no" id="noBtn">No 💔</button>
+    </div>
+  </section>
+
+  <!-- Romantic Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">×</span>
+      <img src="image123.jpeg" alt="Love">
+      <h2>You Said Yes 💖</h2>
+      <p>
+        Jay, you’re my favorite chapter, my sweetest calm, my forever.
+        I’d choose you in every lifetime.✨  
+        Happy Valentine’s Day, my favorite person 💕
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    Made with ❤️ for Valentine’s Day
+  </footer>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const modal = document.getElementById("modal");
+    const closeModal = document.getElementById("closeModal");
+
+    let direction = 1;
+    const moveDistance = 120;
+
+    function moveAway() {
+      direction *= -1;
+      noBtn.style.transform = `translateX(${direction * moveDistance}px)`;
+    }
+
+    // No button behavior
+    noBtn.addEventListener("mouseenter", moveAway);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveAway();
+    });
+
+    // Yes button behavior
+    yesBtn.addEventListener("click", () => {
+      modal.classList.add("show");
+    });
+
+    closeModal.addEventListener("click", () => {
+      modal.classList.remove("show");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("show");
+      }
+    });
+  </script>
+
+</body>
+</html>
